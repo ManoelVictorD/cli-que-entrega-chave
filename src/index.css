@@ -49,7 +49,7 @@ button.secundario:hover { background: var(--fundo-2); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 input, select, textarea {
   background: #fdfaf3; border: 1.5px solid var(--fio); border-radius: 8px;
-  padding: 9px 10px; min-height: 44px; color: var(--tinta); width: 100%;
+  padding: 9px 10px; min-height: 44px; color: var(--tinta); width: 100%; min-width: 0;
 }
 input[type='checkbox'] { width: 22px; height: 22px; min-height: 22px; accent-color: var(--marcador); vertical-align: middle; }
 label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
@@ -99,7 +99,7 @@ label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px
 }
 .cartao h3 { color: var(--quadro); margin: var(--esp-4) 0 var(--esp-2); font-size: 1.05rem; }
 .campo { margin-bottom: var(--esp-3); }
-.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); }
+.dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-2); }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 th, td { padding: 7px 8px; border-bottom: 1px solid var(--grade); text-align: left; vertical-align: middle; }
 th { color: var(--quadro); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -112,9 +112,9 @@ tr.dia-desvio td { font-weight: 700; color: var(--alerta); }
 .veredito.negativo { background: linear-gradient(135deg, #6e130d, var(--alerta)); }
 .veredito.positivo { background: linear-gradient(135deg, #14523d, var(--regime-b)); }
 .veredito .rotulo { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; opacity: 0.9; }
-.veredito .grande { font-family: var(--fonte-titulo); font-size: 1.9rem; line-height: 1.15; margin: 4px 0; }
+.veredito .grande { font-family: var(--fonte-titulo); font-size: clamp(1.35rem, 8vw, 1.9rem); overflow-wrap: anywhere; line-height: 1.15; margin: 4px 0; }
 .veredito p { margin: 0; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--esp-2); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: var(--esp-2); }
 .kpi { background: var(--fundo-2); border: 1px solid var(--fio); border-radius: var(--raio); padding: var(--esp-2) var(--esp-3); }
 .kpi .rotulo { font-size: 0.82rem; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.04em; }
 .kpi .valor { font-family: var(--fonte-numero); font-size: 1.15rem; font-weight: 700; color: var(--quadro); }
@@ -123,12 +123,16 @@ tr.dia-desvio td { font-weight: 700; color: var(--alerta); }
 .sucesso { color: var(--regime-b); font-weight: 600; }
 .vazio { text-align: center; padding: var(--esp-4); color: var(--tinta-suave); }
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
-.checklist li { display: grid; grid-template-columns: 28px 1fr; gap: var(--esp-2); align-items: start; background: var(--fundo-2); border: 1px solid var(--fio); border-radius: var(--raio); padding: var(--esp-2) var(--esp-3); }
+.checklist li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--esp-2); align-items: start; background: var(--fundo-2); border: 1px solid var(--fio); border-radius: var(--raio); padding: var(--esp-2) var(--esp-3); }
 .checklist input[type='checkbox'] { width: 22px; height: 22px; min-height: 22px; accent-color: var(--marcador); margin-top: 2px; }
 .checklist .feito { text-decoration: line-through; color: var(--tinta-suave); }
+/* O div do item e item de grade: sem min-width:0 ele nao encolhe abaixo
+   da largura intrinseca do input de texto e estoura 320px. */
+.checklist li > div { min-width: 0; overflow-wrap: break-word; }
+.cabecalho > *, .cartao, .caso { min-width: 0; }
 .checklist input[type='text'] { min-height: 36px; margin-top: 6px; }
 .rodape { margin-top: var(--esp-4); color: var(--tinta-suave); font-size: 0.92rem; }
-.relatorio { white-space: pre-wrap; font-family: var(--fonte-numero); font-size: 0.88rem; background: #fdfaf3; border: 1.5px dashed var(--fio); border-radius: var(--raio); padding: var(--esp-3); margin-top: var(--esp-3); }
+.relatorio { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--fonte-numero); font-size: 0.88rem; background: #fdfaf3; border: 1.5px dashed var(--fio); border-radius: var(--raio); padding: var(--esp-3); margin-top: var(--esp-3); }
 @media (max-width: 1180px) {
   .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .grade > *, .dupla > *, .kpis > * { min-width: 0; }
@@ -194,7 +198,7 @@ tr.dia-desvio td { font-weight: 700; color: var(--alerta); }
 .sinais { margin: 0 0 var(--esp-2); padding-left: 20px; display: grid; gap: 4px; font-weight: 600; }
 .sem-sinal { color: var(--regime-b); font-weight: 600; margin: 0 0 var(--esp-2); }
 fieldset { min-width: 0; }
-label, legend, .cartao h2 { overflow-wrap: anywhere; }
+label, legend, .cartao h2, .cartao h3, .cartao li, .cartao p { overflow-wrap: anywhere; }
 
 /* Trilha do periodo e relogio de 24 horas: peca central. Barras com
    movimento curto ao trocar o dia em foco, desligado em movimento
