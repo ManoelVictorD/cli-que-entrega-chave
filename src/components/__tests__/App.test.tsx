@@ -8,6 +8,17 @@ beforeEach(() => {
 });
 
 describe('App CLI Que Entrega Chave', () => {
+  it('varredura acusa CLI falsa colada e mostra roteiro de rotação', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByLabelText('Equipe')).toBeInTheDocument());
+    const campo = screen.getByLabelText(/Texto para varrer/);
+    fireEvent.change(campo, { target: { value: 'codebuff-cli@1.1.12 orbitron.config.json' } });
+    expect(screen.getByText(/CLI FALSA ENCONTRADA/)).toBeInTheDocument();
+    expect(screen.getByText(/Roteiro de rotação/)).toBeInTheDocument();
+    expect(screen.getAllByText(/orbitron\.config\.json/).length).toBeGreaterThan(0);
+    fireEvent.change(campo, { target: { value: 'typescript@5.9.3' } });
+    expect(screen.getByText(/Nenhum dos seis nomes/)).toBeInTheDocument();
+  });
   it('mostra título, caso fonte e exemplo sintético rotulado', async () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('CLI Que');
