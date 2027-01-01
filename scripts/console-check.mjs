@@ -95,12 +95,12 @@ try {
 
   // 2. Importa CSV do log.
   await page.getByRole('button', { name: 'Importar CSV' }).click();
-  await page.getByText(/Log importado: 1 sessoes/).waitFor({ timeout: 20000 });
+  await page.getByText(/Log importado: 1 sessões/).waitFor({ timeout: 20000 });
 
   // 3. Checklist de resposta e relatório de prova.
   await page.getByText(/Checklist de resposta/).first().waitFor({ timeout: 20000 });
   await page.getByRole('button', { name: 'Relatório de prova' }).click();
-  await page.getByText(/relatório de prova de sessao/).first().waitFor({ timeout: 20000 });
+  await page.getByText(/relatório de prova de exposição/).first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(500);
 } catch (error) {
   addFinding('console-check', 'error', `Falha na interação: ${error}`);
