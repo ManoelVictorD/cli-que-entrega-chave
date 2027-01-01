@@ -85,7 +85,7 @@
   "description": "Varredura desktop local contra as seis CLIs falsas de IA removidas do npm em 23/12/2026 e o irmao apex-dev: instalações, histórico e sessões sem executar pacote algum, com roteiro de rotação de chaves. 100% local, grátis, em pt-BR.",
   "desktopName": "CLI Que Entrega Chave",
   "devDependencies": {
-    "@eslint/js": "9.39.2",
+    "@eslint/js": "10.0.1",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@testing-library/dom": "10.4.2",
